@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokéWeather</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-row">
+      <div class="pokeball-icon"></div>
+      <h1 class="title">PokéWeather</h1>
+      <div class="pokeball-icon flip"></div>
+    </div>
+    <p class="subtitle">Discover weather through Pokémon!</p>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input id="city-input" type="text" placeholder="Search a city..." autocomplete="off" />
+    <button class="search-btn" onclick="doSearch()">Go! ▶</button>
+  </div>
+
+  <!-- City chips -->
+  <div class="city-chips" id="chips"></div>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="pokeball-loader"></div>
+    <p class="loading-text">Loading...</p>
+  </div>
+
+  <!-- Error -->
+  <div id="error-card" class="glass" style="display:none; text-align:center;">
+    <div class="error-emoji">😿</div>
+    <p class="error-title">Oh no!</p>
+    <p class="error-msg" id="error-msg">City not found!</p>
+  </div>
+
+  <!-- Weather Card -->
+  <div id="weather-card">
+    <div class="card-top">
+      <div>
+        <p class="location-country" id="country-label">📍 —</p>
+        <p class="location-city" id="city-label">—</p>
+      </div>
+      <div class="type-badge" id="type-badge">— —</div>
+    </div>
+
+    <div class="main-row">
+      <div class="sprite-wrap">
+        <img id="poke-sprite" src="" alt="Pokemon" />
+      </div>
+      <div class="temp-section">
+        <div class="cry-bubble" id="cry-bubble">…</div>
+        <div class="temp-big" id="temp-val">—°</div>
+        <p class="feels-like" id="feels-like">Feels like —°C</p>
+        <div class="desc-pill" id="desc-pill">—</div>
+      </div>
+    </div>
+
+    <div class="dex-blurb" id="dex-blurb">—</div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">💧</div><div class="stat-val" id="s-humidity">—</div><div class="stat-lbl">Humidity</div></div>
+      <div class="stat-card"><div class="stat-icon">💨</div><div class="stat-val" id="s-wind">—</div><div class="stat-lbl">Wind</div></div>
+      <div class="stat-card"><div class="stat-icon">🔺</div><div class="stat-val" id="s-max">—</div><div class="stat-lbl">Max</div></div>
+      <div class="stat-card"><div class="stat-icon">🔻</div><div class="stat-val" id="s-min">—</div><div class="stat-lbl">Min</div></div>
+      <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-val" id="s-pressure">—</div><div class="stat-lbl">Pressure</div></div>
+      <div class="stat-card"><div class="stat-icon">👁️</div><div class="stat-val" id="s-vis">—</div><div class="stat-lbl">Visibility</div></div>
+    </div>
+
+    <div class="dex-section">
+      <p class="dex-title">📖 Pokédex Entry</p>
+      <div class="dex-row"><span class="dex-key">Pokémon</span><span class="dex-val" id="d-poke">—</span></div>
+      <div class="dex-row"><span class="dex-key">Type</span><span class="dex-val" id="d-type">—</span></div>
+      <div class="dex-row"><span class="dex-key">Condition</span><span class="dex-val" id="d-cond">—</span></div>
+      <div class="dex-row"><span class="dex-key">Wind Dir</span><span class="dex-val" id="d-wind">—</span></div>
+      <div class="dex-row"><span class="dex-key">Cloud Cover</span><span class="dex-val" id="d-cloud">—</span></div>
+      <div class="dex-row"><span class="dex-key">Updated</span><span class="dex-val" id="d-updated">—</span></div>
+    </div>
+  </div>
+
+  <!-- Intro splash -->
+  <div id="intro">
+    <img class="intro-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu">
+    <p class="intro-text">Search a city to meet your<br>weather Pokémon!</p>
+  </div>
+
+  <p class="footer">Powered by OpenWeatherMap • Pokémon © Nintendo/Game Freak</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
